@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Portal</title>
+
+    <style>
+        /* =========================
+           Universal Selector
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* =========================
+           Body
+        ========================= */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* =========================
+           Header
+        ========================= */
+        header {
+            background-color: #0066cc;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           Navigation
+        ========================= */
+        nav {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+        }
+
+        nav a:hover {
+            background-color: orange;
+        }
+
+        /* =========================
+           Hero Section
+        ========================= */
+        .hero {
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        /* =========================
+           Section Heading
+        ========================= */
+        .heading {
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #333;
+        }
+
+        /* =========================
+           Student Cards (Flexbox)
+        ========================= */
+        .students {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            width: 260px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 0 10px gray;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           CSS Grid
+        ========================= */
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .course {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            font-size: 22px;
+        }
+
+        /* =========================
+           Registration Form
+        ========================= */
+        form {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        /* =========================
+           Footer
+        ========================= */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* =========================
+           Responsive Design
+        ========================= */
+        @media (max-width:768px) {
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .students {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                width: 90%;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>Student Management Portal</h1>
+
+        <p>Learn • Practice • Grow</p>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">Students</a>
+
+        <a href="#">Courses</a>
+
+        <a href="#">Contact</a>
+
+        <a href="#">login</a>
+
+        <a href="#">Signup</a>
+
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <h2>Welcome to Student Management Portal</h2>
+
+        <p>Learn HTML and CSS by building beautiful web pages.</p>
+
+        <button>Explore Courses</button>
+
+    </section>
+
+    <!-- Student Cards -->
+
+    <h2 class="heading">Top Students</h2>
+
+    <section class="students">
+
+         <div class="card">
+
+            <img src="data:image/jpeg;base64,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" alt="Student">
+
+            <h3>Prabhas</h3>
+
+            <p>Web Development</p>
+
+            <button>View Profile</button>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsX29mZmljZV8zMF9waG90b19vZl95b3VuZ19zb3V0aF9hc2lhbl9naXJsX2hvbGRpbmdfc3R1ZF8xOTQyYTRkYi01YjA5LTQ2NDItYjc0YS04YjU4MjdiYjhjMjgucG5n.png" alt="Student">
+
+            <h3>Bhargavi</h3>
+
+            <p>Web Development</p>
+
+            <button>View Profile</button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTA2L3Jhd3BpeGVsX29mZmljZV8yOV9waG90b19vZl9ibGFja19lbGVtZW50YXJ5X3NjaG9vbF9ib3lfY2hlZXJmdV8xZTZjYmMyYy01NjBkLTRhMWQtOTllYi00MjlhNDk4OWZlODcucG5n.png" alt="Student">
+
+            <h3>Rahul</h3>
+
+            <p>Java Full Stack</p>
+
+            <button>View Profile</button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://i.pinimg.com/736x/aa/c9/4e/aac94e41310947cbcd5f38a41ccc0132.jpg" alt="Student">
+
+            <h3>Anjali</h3>
+
+            <p>Python Programming</p>
+
+            <button>View Profile</button>
+
+        </div>
+         <div class="card">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwbJDoOuzoyCidCTueAEdGQJEwzl3_uNL13GEDDzlFYw&s=10" alt="Student">
+
+            <h3>Anushka</h3>
+
+            <p>Python Programming</p>
+
+            <button>View Profile</button>
+
+
+
+    </section>
+
+    <!-- Courses -->
+
+    <h2 class="heading">Available Courses</h2>
+
+    <section class="courses">
+
+        <div class="course">HTML</div>
+
+        <div class="course">CSS</div>
+
+        <div class="course">JavaScript</div>
+
+        <div class="course">React</div>
+
+        <div class="course">Java</div>
+
+        <div class="course">Python</div>
+
+    </section>
+
+    <!-- Registration Form -->
+
+    <h2 class="heading">Student Registration Form</h2>
+
+    <form>
+
+        <label>Student Name</label>
+
+        <input type="text" placeholder="Enter Name">
+
+        <label>Email</label>
+
+        <input type="email" placeholder="Enter Email">
+
+        <label>Age</label>
+
+        <input type="number" placeholder="Enter Age">
+
+        <label>Select Course</label>
+
+        <select>
+
+            <option>HTML</option>
+
+            <option>CSS</option>
+
+            <option>JavaScript</option>
+
+            <option>Java</option>
+
+            <option>Python</option>
+
+        </select>
+
+        <label>Address</label>
+
+        <textarea rows="4" placeholder="Enter Address"></textarea>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 Student Management Portal | Designed using HTML & CSS</p>
+
+    </footer>
+
+</body>
+
+</html>
